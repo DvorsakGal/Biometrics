@@ -16,6 +16,7 @@ __pycache__/
 # Datasets
 DB1_B/
 DB1_B_png/
+DB1_B_wsq
 
 # NBIS Outputs
 out/
