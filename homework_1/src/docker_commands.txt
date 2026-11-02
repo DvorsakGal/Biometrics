@@ -1,0 +1,38 @@
+# Terminal commands used for the last task (pcasys fingerprint-type classification).
+# NBIS tools run inside the TA's Docker image (zigaemersicfri/nbis), with the
+# homework folder mounted at /workspace. Everything below is run from /workspace
+# inside the container unless marked [host].
+
+# 0. Start the container (from the homework folder on the Mac)  [host]
+docker run --rm -it -v "$(pwd):/workspace" \
+
+# 1. pcasys prefixes every image path in its list file with the hardcoded
+#    directory /src/, which does not exist in the image. The list uses
+#    ../workspace/... to escape it, so /src must exist for ".." to resolve.
+#    Not persistent: repeat after every container restart.
+mkdir -p /src
+
+# 2. Convert raw 600x600 8-bit grayscale dumps (written by the notebook with PIL,
+#    DB1_B_wsq/*.gray) to WSQ. Arguments: bitrate 0.75, output extension "wsq",
+#    -raw_in width,height,bits_per_pixel,dpi. Produces DB1_B_wsq/*.wsq.
+for f in DB1_B_wsq/*.gray; do
+  cwsq 0.75 wsq "$f" -raw_in 600,600,8,500
+done
+ls DB1_B_wsq/*.wsq | wc -l          # expect 80
+
+# 3. Run the pcasys pattern classifier.
+#    pcasys.prs (repo root) overrides the defaults in
+#    /opt/nbis/nbis/pcasys/parms/pcasys.prs. Its demo_images_list path is relative
+#    to /opt/nbis/nbis, hence ../../../workspace/... . The image list
+#    pcasys_image_list.txt has one line per image: "<path> A" (dummy class).
+#    Results are written to /workspace/pcasys.out.
+pcasys pcasys.prs
+
+# 4. Sanity checks on the output
+grep -c "hyp" pcasys.out            # expect 80 result lines
+grep -c "SKIPPED" pcasys.out        # expect 0
+
+# Earlier tasks (minutiae, bozorth3, nfiq) were run through src/run_nbis.py and
+# src/run_nfiq.py inside the same container:
+python3 src/run_nbis.py
+python3 src/run_nfiq.py
