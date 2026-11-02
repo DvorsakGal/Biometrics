@@ -1,0 +1,5 @@
+network_type 2
+verbose y
+clobber_outfile y
+outfile /workspace/pcasys.out
+demo_images_list ../../../workspace/pcasys_image_list.txt
