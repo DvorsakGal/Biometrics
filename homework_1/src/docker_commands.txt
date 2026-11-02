@@ -1,3 +1,5 @@
+THIS FILE WAS WRITTEN BY CALUDE AND MANUALLY CHECKED 
+
 # Terminal commands used for the last task (pcasys fingerprint-type classification).
 # NBIS tools run inside the TA's Docker image (zigaemersicfri/nbis), with the
 # homework folder mounted at /workspace. Everything below is run from /workspace
