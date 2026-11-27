@@ -27,3 +27,9 @@ out/
 # OS and Editor Files
 .DS_Store
 .vscode/
+
+homework_2/OpenSourceIrisRecognition-HDBIF-IBB/*
+!homework_2/OpenSourceIrisRecognition-HDBIF-IBB/Analysis.ipynb
+!homework_2/OpenSourceIrisRecognition-HDBIF-IBB/modules/
+homework_2/OpenSourceIrisRecognition-HDBIF-IBB/modules/*
+!homework_2/OpenSourceIrisRecognition-HDBIF-IBB/modules/irisRecognition.py
